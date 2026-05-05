@@ -1,0 +1,25 @@
+name: Scraper UGEL simple
+
+on:
+  workflow_dispatch:   # botón manual
+  schedule:
+    - cron: "0 * * * *"  # cada hora
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonar repo
+        uses: actions/checkout@v3
+
+      - name: Instalar Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar script
+        run: python script.py
